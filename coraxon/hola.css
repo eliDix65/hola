@@ -1,0 +1,130 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background: radial-gradient(circle at center, #0d0d0d, #1a1a1a);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: white;
+  overflow: hidden;
+}
+
+/* Contenedor */
+.container {
+  position: relative;
+  text-align: center;
+}
+
+/* Corazón más grande */
+.heart {
+  position: relative;
+  width: 320px;   /* aumentado */
+  height: 320px;  /* aumentado */
+  background: #ff3366;
+  transform: rotate(-45deg);
+  box-shadow: 0 0 100px rgba(255, 51, 102, 0.8);
+  animation: heartbeat 1.3s infinite;
+  margin: 0 auto;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  background: #ff3366;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -160px;
+  left: 0;
+}
+
+.heart::after {
+  left: 160px;
+  top: 0;
+}
+
+/* Texto centrado con efecto */
+.message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 0 20px #ff80ab, 0 0 40px #ff4081;
+  width: 80%;
+  animation: textbeat 1.3s infinite; /* sincronizado con el corazón */
+}
+
+.message h1 {
+  font-size: 6rem; /* más grande */
+  margin: 0;
+}
+
+.message p {
+  margin: 5px 0;
+  font-size: 4rem;
+}
+
+/* Animación latido corazón */
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1) rotate(-45deg);
+  }
+  20% {
+    transform: scale(1.15) rotate(-45deg);
+  }
+  40% {
+    transform: scale(0.95) rotate(-45deg);
+  }
+  60% {
+    transform: scale(1.08) rotate(-45deg);
+  }
+}
+
+/* Animación texto (brillo + pulso) */
+@keyframes textbeat {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    text-shadow: 0 0 20px #ff80ab, 0 0 40px #ff4081;
+  }
+  20% {
+    transform: translate(-50%, -50%) scale(1.15);
+    text-shadow: 0 0 30px #ff99c8, 0 0 60px #ff5f91;
+  }
+  40% {
+    transform: translate(-50%, -50%) scale(0.95);
+    text-shadow: 0 0 15px #ff80ab, 0 0 30px #ff4081;
+  }
+  60% {
+    transform: translate(-50%, -50%) scale(1.08);
+    text-shadow: 0 0 40px #ff99c8, 0 0 70px #ff5f91;
+  }
+}
+
+/* Adaptación móvil */
+@media (max-width: 600px) {
+  .heart {
+    width: 220px;
+    height: 220px;
+  }
+
+  .heart::before,
+  .heart::after {
+    width: 220px;
+    height: 220px;
+  }
+
+  .message h1 {
+    font-size: 1.6rem;
+  }
+
+  .message p {
+    font-size: 1.1rem;
+  }
+}

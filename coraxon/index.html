@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Corazón con Texto Neón</title>
+  <link rel="stylesheet" href="hola.css">
+</head>
+<body>
+  <div class="scene" role="img" aria-label="Corazón rosado con texto de amor estilo neón">
+    <div class="heart" aria-hidden="true"></div>
+
+    <div class="front">
+      <div class="message" aria-live="polite">
+        <div class="line-1">With all my heart</div>
+        <div class="line-2">I love, <span id="nombre">[Karol]</span></div>
+        <div class="line-3">Forever ❤️</div>
+      </div>
+    
+    </div>
+  </div>
+ <audio id="corazon-sound" autoplay loop muted>
+  <source src="corazon.mp3" type="audio/mpeg">
+  Tu navegador no soporta audio HTML5.
+</audio>
+
+<script>
+  const sound = document.getElementById("corazon-sound");
+
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      sound.muted = false;   // desmutea
+      sound.volume = 1.0;    // volumen máximo
+      sound.play().catch(e => console.log("Autoplay bloqueado:", e));
+    }, 500);
+  });
+</script>
+
+</body>
+</html>
